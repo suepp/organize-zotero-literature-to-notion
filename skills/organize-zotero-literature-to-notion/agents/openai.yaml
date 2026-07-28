@@ -1,0 +1,6 @@
+interface:
+  display_name: "Zotero 文献整理到 Notion"
+  short_description: "全文核验变量角色，5篇一批整理到 Notion"
+  default_prompt: "Use $organize-zotero-literature-to-notion to organize or repair this Zotero collection in Notion from full text, follow the latest user-designated gold page, generate a labeled model when no original model exists, keep role fields construct-only, and verify five articles per batch."
+policy:
+  allow_implicit_invocation: true
