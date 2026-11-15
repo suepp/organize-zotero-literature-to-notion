@@ -1,150 +1,129 @@
-# Gold-standard Notion page
+# Approved literature page pattern
 
-## Authority and precedence
+## Authority and language
 
-If the user explicitly supplies a reference page for the current collection, that page is the direct authority for that collection. Fetch it first. Authority order is:
+Apply latest explicit requirements, then the current approved same-collection sample, then this default. Older samples cannot override newer preferences. Keep private IDs, sample links and paths in a project-local manifest, outside this reusable skill. Fetch sample/schema/views at runtime when available; do not require users to restate encoded preferences.
 
-1. latest user-designated page for the current collection;
-2. latest verified page in the same destination database;
-3. the generic example below.
+Use the article's language throughout the body, headings and figure labels. Do not append Chinese translations or bilingual heading glosses for non-Chinese papers. Only `note` uses compressed Chinese with each mentioned English variable as `中文名称（Exact English Name）`. Existing Chinese schema/view labels are unaffected.
 
-A collection-specific reference may change headings, section order, or synthesis style. It never permits unsupported content or prose in variable-role properties.
+Keep all claims traceable. Preserve exact source wording for abstract, hypotheses, definitions and displayed items. Verify PDF line-wrap/encoding cleanup against the source; do not silently correct substantive wording.
 
-Do not hard-code a user's category page, database ID, article URL, collection path, or Zotero key in this reusable reference. Fetch the user-designated page, destination database, views, and one verified sample again before each new collection batch because the user may improve them.
+## Ordered empirical template
 
-Record project-local configuration in a manifest:
-
-```text
-Zotero collection path: [COLLECTION_PATH]
-Zotero collection key: [COLLECTION_KEY]
-Notion category page: [CATEGORY_PAGE_URL]
-Notion data source: [DATA_SOURCE_ID]
-Current gold-standard article: [ARTICLE_PAGE_URL]
-Verified role-extraction sample: [OPTIONAL_ARTICLE_PAGE_URL]
-```
-
-Keep this mapping outside the reusable skill. A current same-database example controls body structure, page rhythm, synthesis density, and model-diagram style. A separate verified article may be used to cross-check construct-only variable fields, but an older example must not override the current layout standard.
-
-## Property pattern
-
-The page demonstrates the required separation:
-
-- 自变量: `Workplace Age Discrimination`
-- 中介变量: `Threat Appraisals; Challenge Appraisals`
-- 调节变量: `Personal Values Affirmation Intervention（调节 Age Discrimination → Threat / Challenge Appraisals）`
-- 因变量: `Somatic Complaints; Emotional Exhaustion; Task Performance`
-
-Role fields name constructs. They do not store H1–H8 text, coefficients, result prose, or the abstract.
-
-Preserve construct names exactly as written in the article. Keep the original English, capitalization, hyphenation, en dashes, and abbreviation. A difficult construct may add a short Chinese explanation in parentheses, but the English must remain.
-
-The `note` field provides a compact Chinese synthesis that distinguishes the complete original model from the ultimately supported paths.
-
-## Mandatory body pattern for hypothesis-testing articles
-
-The first non-empty body block must be the model image or an explicitly labeled evidence-backed research-framework figure. Nothing may precede it, and there is no `理论模型` heading.
+Use source-language equivalents of the English headings below for non-English papers. Never publish placeholders.
 
 ```markdown
-[原 PDF 模型图；无原图时生成完整模型，并在图中标注“根据原文假设整理”]
+<image source="[STABLE_NOTION_IMAGE_SOURCE]" />
 
 <callout icon="💡" color="blue_bg">
-	**核心结论：**[一段准确、简洁、有全文依据的中文结论]
+<b>Key findings:</b> [Short original-language finding, preferably source wording.]
 </callout>
 
-## 研究设计
-- [研究数量、设计、情境和总样本]
-- [逐项 Study 的时间结构与分析样本]
-- [关键操作、测量或数据来源]
+## Abstract
 
-## 原始假设与支持情况
-- **H1：**[论文原始假设] — [支持情况]
-- ...
-> 注：以上为论文提出的完整原假设模型，不以最终显著性筛选路径。
+[Complete verbatim original abstract.]
 
-## 主要结果
-- [主要支持结果]
-- [未支持、相反或边界结果]
+## Theoretical foundation and hypotheses
 
-## 理论贡献
-- [限作者明确提出且有全文依据的贡献]
+### Overarching theoretical foundation
 
-## 局限
-- [限作者明确提出或可直接从设计证据核验的边界]
+[Brief core theory, role in the whole model, and source locator.]
 
-## 来源
-[DOI]
-Zotero item key: `[KEY]`
+### H1
+
+<quote>
+[Exact complete original H1 statement.]
+</quote>
+
+<b>Rationale:</b> [Concise author-grounded theoretical reasoning and locator.]
+
+[Repeat for all original hypotheses/subparts.]
+
+## Research design
+
+### Study 1: [Actual design]
+
+<b>Design and setting.</b> [Key design/context/timing/manipulation/data source.]
+
+<b>Sample.</b> [Analytic N and essential population.]
+
+[Repeat per actual study, not per survey wave.]
+
+## Construct definitions and scale items
+
+### [Exact construct name]
+
+<b>Definition:</b>
+
+<quote>
+[Explicit definition sentence from this paper, unchanged.]
+</quote>
+
+Source: [Section/page.]
+
+<toggle>
+Scale items — [Scale citation]
+
+1. [Exact item.]
+2. [Exact item.]
+
+Source: [Section/appendix/page.]
+</toggle>
+
+[Repeat only for supplied definitions/items; retain dimensions/reverse coding.]
+
+## Hypothesis support
+
+| Hypothesis | Support |
+| --- | --- |
+| H1 | [Supported / not supported / partial / mixed / not tested; essential study/condition distinction.] |
+
+## Theoretical contributions
+
+1. <b>[Substantive contribution label].</b> [Distilled complete first contribution and locator.]
+2. <b>[Substantive contribution label].</b> [Distilled complete second contribution and locator.]
+
+[Continue for every author-stated contribution.]
+
+## Source
+
+[Bibliographic citation and DOI.]
+Zotero key: [ITEM_KEY].
+[Concise section/page locators.]
 ```
 
-## Mandatory page and view layout
+The abstract is deliberately included verbatim. Do not apply older rules prohibiting original abstracts or requiring Chinese core conclusions.
 
-The single-article property panel uses this exact order:
+## Theory, exact excerpts and support
 
-1. 年份
-2. 主题
-3. 期刊
-4. 作者
-5. 自变量
-6. 调节变量
-7. 中介变量
-8. 因变量
-9. 理论
-10. 方法
-11. note
-12. Zotero Key
+- Only overarching core theory/theories belong in `理论`; auxiliary perspectives belong in the relevant rationale.
+- Reproduce hypotheses exactly, including original labels/subparts, direction and qualifiers. Do not translate, compress, merge or attach results inside the quote.
+- Give brief separate rationale paragraphs, not long theory essays.
+- Quote explicit definitions, never definitions assembled from dispersed discussion.
+- List only supplied scale items; distinguish examples from complete scales, short/full forms and versions across studies. Preserve item wording, dimensions/order, anchors and reverse coding. Expandable blocks keep the page readable; controls can be grouped separately.
+- Keep results separate: report qualitative support decisions and essential conditions/direction differences. Verify statistical evidence internally; omit numeric result tables and reliability/fit output. Essential sample N can remain in methods; direct excerpts remain unchanged.
+- Do not infer a group difference merely from one significant conditional estimate and one nonsignificant estimate; check the actual difference test.
 
-Use the filled, single-column property layout. Do not split the property panel into left/right or quarter-width groups.
+## Complete theoretical contributions
 
-The collection page contains the literature database inline. Keep a table as the first/default view and a gallery named `模型画廊`.
+Read the entire contribution discussion. Record each original `First/Second/.../Last` group and substantive subpoints internally; distill each group into a numbered entry. Use the fuller discussion grouping when the introduction groups differently, without losing contributions.
 
-The gallery must:
+Explain what each contribution adds/changes in the literature, not just a topic label. Mark broader-population extensions as theoretical if untested. Do not add organizer ideas or project applications.
 
-- preview the first page-content block (`page_content_first`);
-- fit the entire model image without cropping (`coverAspect: contain` / `适应媒体`);
-- show only `Name`, `年份`, `期刊`, `理论`, `方法`, and `note`, in that order;
-- use medium cards and the standard list-style card layout;
-- preserve the user's other manual view adjustments.
+Do not append Limitations and future research, Practical implications, statistical audit notes or project-inspiration sections by default. Read those source sections internally so retained claims remain accurate.
 
-## Required quality
+## Article-type adaptations
 
-The gold standard is not merely visual. A matching page must also:
+- **RQ empirical:** retain actual questions, explicit model roles, concise studies and main answers; do not manufacture hypotheses.
+- **Review:** briefly present review scope/method, original framework, synthesis and every contribution; no invented participant samples, causal roles or support tests.
+- **Conceptual:** retain verbatim propositions/relations and short rationale; mark as proposed rather than empirically supported.
+- **Qualitative:** briefly present setting, participants/data/analysis, actual RQs and author-grounded themes; frameworks need not be causal.
+- **Measurement development:** retain explicit definition, dimensions/items, brief validation-study descriptions and qualitative validation outcomes, without routine statistical tables.
 
-- reflect a real reading of the full article;
-- separate construct roles correctly;
-- identify every study and analytic sample accurately;
-- preserve all original hypotheses;
-- preserve the original English wording of every construct instead of forcing Chinese translations;
-- separate hypotheses from results;
-- distinguish supported and unsupported paths;
-- use the paper's original conceptual model when available;
-- crop only the conceptual model itself, excluding captions, surrounding prose, tables, unrelated panels, result diagrams, and interaction plots;
-- generate a model only when the paper has no original model, and include every original hypothesized path rather than only supported paths;
-- when generating a model, follow the user's same-database visual pattern: simple boxes/arrows, original construct wording, hypothesis labels where available, moderators placed on the path they condition, and a visible `根据原文假设整理` label;
-- show the model image as the first body block without a redundant heading;
-- reproduce the approved property order and table/gallery presentation;
-- avoid abstract repetition and raw extraction dumps;
-- omit `摘要原文` sections and raw abstract pastes;
-- remain traceable to DOI, Zotero key, and page-level evidence.
+Keep model → core finding → original abstract → adapted body → contributions → source. Omit source-absent sections rather than fabricate content.
 
-## Collection placement
+## Model and layout
 
-This page is the content and visual gold standard, but its current parent database is not a license to place every article in the broader topic into that one database.
+Use original conceptual model first and crop only the model/indispensable labels. Without one, draw precise black-and-white boxes/arrows including every source-stated path/number/direction; place moderators on their conditioned paths and briefly label reconstruction in the source language. Do not invent causal arrows for organizing frameworks. No detailed model explanation below the image.
 
-A verified sample article may belong to two Zotero collections:
-
-- `Research / Topic A`
-- `Research / Topic B`
-
-Under the routing rule, a gold-standard-quality record belongs in each corresponding dedicated Notion database. The page style is shared; the destination database is determined by Zotero collection membership.
-
-A shared catch-all literature table is a legacy destination. Do not add new records to it once the collection-specific routing structure is available, and do not migrate or delete its old records without a separately authorized repair task.
-
-## Adaptation
-
-For reviews, conceptual papers, and qualitative studies, preserve the same concise style and evidence standard but replace irrelevant hypothesis sections with:
-
-- review scope and organizing framework;
-- propositions and conceptual relationships;
-- research questions, setting, data, analysis, and themes.
-
-Never force a non-empirical paper into the empirical template.
+Preserve inline databases, table default, medium `模型画廊`, first-block preview and `contain` image fit. Article properties use one filled column: `年份 → 主题 → 期刊 → 作者 → 自变量 → 调节变量 → 中介变量 → 因变量 → 理论 → 方法 → note → Zotero Key`. Gallery shows `Name → 年份 → 期刊 → 理论 → 方法 → note`.
