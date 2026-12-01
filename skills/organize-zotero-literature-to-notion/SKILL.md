@@ -23,7 +23,7 @@ Keep private sample URLs, collection/library/item IDs, local paths and routing i
 
 1. Resolve the requested Zotero root/descendants, direct memberships, bibliography and readable full text.
 2. Fetch categories, data sources, schema, views, current options and sample. Map exact collection paths/keys to verified categories and dedicated databases.
-3. Mirror empty parents as navigation; use one literature database for each collection with direct articles. A theme tag or filtered catch-all view is not a dedicated destination.
+3. Mirror empty parents as navigation; for each collection with direct articles, use one owned inline literature database in the category page body. A theme tag or filtered catch-all view is not a dedicated destination.
 4. Preserve every membership within the requested scope; deduplicate within each destination by Zotero key, DOI and normalized title. Reuse existing pages for repairs.
 5. Do not delete, move or duplicate unrelated legacy pages. Do not infer aliases by translating or stripping name prefixes.
 
@@ -99,7 +99,9 @@ Do not append Limitations and future research, Practical implications, statistic
 - Reconstruct with standard precise drawing tools: black-and-white rectangular boxes/arrows, source-language labels and every original hypothesized path/number/direction, including unsupported paths. Put moderators on the conditioned path. Briefly mark reconstruction in the source language, e.g. `Reconstructed from the article`, within the figure/caption, without an explanatory essay.
 - Represent organizing relationships noncausally for review/qualitative frameworks. If no faithful figure is supported, leave unresolved rather than invent arrows.
 - Use stable Notion-hosted media and verify rendering. A placeholder/failed upload is not a completed model.
-- Preserve one inline database per category, table as default, medium `模型画廊`, first-block preview and `contain` full-image fit.
+- Keep exactly one native inline literature database in the category page body. It owns the collection's data source and contains both the `文献表` and `模型画廊` views. Use `文献表` first by default. Keep gallery previews on the first block with `contain` full-image fit, and match the approved reference's card size and layout.
+- Verify the category body contains one owned database with `inline="true"`. A full-page database paired with an embedded linked view creates a separate entry and does not satisfy this layout. If a connector creates a full-page database, convert that same database to inline and verify the result. Do not add a linked duplicate, simple table, or separate article subpages. Article notes are rows in the inline database.
+- To correct an existing category, preserve article page IDs and contents, move any stand-alone article pages into the owned data source, then remove only redundant blocks the user has authorized removing. Re-fetch the category, the views, and a sample row to confirm the final layout.
 - Keep filled single-column article properties: `年份 → 主题 → 期刊 → 作者 → 自变量 → 调节变量 → 中介变量 → 因变量 → 理论 → 方法 → note → Zotero Key`.
 - Gallery properties: `Name → 年份 → 期刊 → 理论 → 方法 → note`. Existing Chinese schema/view labels are user-owned navigation, not translated article content.
 
